@@ -207,10 +207,30 @@ body {
   display: none;
 }
 
+.preview-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 .upload-area img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: #ff2e4c;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .upload-placeholder {

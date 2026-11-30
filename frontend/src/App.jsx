@@ -13,7 +13,7 @@ import {
 
 import "./App.css";
 
-const API = import.meta.env.VITE_API_URL;
+const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 
 function App() {
@@ -83,7 +83,6 @@ function App() {
       });
 
       const response = await fetch(
-        // "http://localhost:8000/api/analyze",
         `${API}/api/analyze`,
         {
           method: "POST",
@@ -91,14 +90,13 @@ function App() {
         }
       );
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error("Backend analysis failed.");
-      }
-      else {
-        console.log("Done");
+        throw new Error(data.detail || "Backend analysis failed.");
       }
 
-      const data = await response.json();
+      console.log("Done");
 
       setResults(data);
 
@@ -276,10 +274,16 @@ function App() {
 
                   {images[index] ? (
 
-                    <img
-                      src={images[index].preview}
-                      alt={road}
-                    />
+                    <div className="preview-wrapper">
+                      <img
+                        src={images[index].preview}
+                        alt={road}
+                      />
+                      <div
+                        className="divider-line"
+                        title="50% Left / Right Split"
+                      />
+                    </div>
 
                   ) : (
 
@@ -344,7 +348,8 @@ function App() {
               <thead>
                 <tr>
                   <th>Road</th>
-                  <th>Vehicle Count</th>
+                  <th>Selected Side Count</th>
+                  <th>Total Vehicles</th>
                   <th>Signal</th>
                 </tr>
               </thead>
@@ -357,14 +362,19 @@ function App() {
                     ? "PENDING"
                     : results?.signals?.[roadKey] || "RED";
 
-                  const vehicleCount = results
+                  const sideCount = results
                     ? results?.vehicle_counts?.[roadKey] ?? item.count
+                    : "--";
+
+                  const totalCount = results
+                    ? results?.total_vehicle_counts?.[roadKey] ?? "--"
                     : "--";
 
                   return (
                     <tr key={item.road}>
                       <td>{item.road.toUpperCase()}</td>
-                      <td>{vehicleCount}</td>
+                      <td>{sideCount}</td>
+                      <td>{totalCount}</td>
                       <td>
                         <span className={`signal ${signal.toLowerCase()}`}>
                           {signal}
