@@ -145,7 +145,7 @@ async def analyze_traffic(files: List[UploadFile] = File(...)):
 
             results = model.predict(
                 source=image,
-                conf=0.20,
+                conf=0.40,
                 verbose=False
             )
 
