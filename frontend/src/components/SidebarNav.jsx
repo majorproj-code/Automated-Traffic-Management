@@ -116,9 +116,7 @@ export default function SidebarNav({
         <div className="p-5 border-t border-zinc-800/80">
           <div className="rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3.5">
             <p className="text-xs font-medium text-zinc-300">AI-Based Traffic Management</p>
-            <p className="text-[11px] text-zinc-500 mt-1">
-              B.Tech Major Project
-            </p>
+           
           </div>
         </div>
       </aside>
