@@ -11,9 +11,6 @@ export default function TrafficResultsTable({ sectionRef, results }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-white">Traffic Analysis Results</h2>
-          <p className="text-sm text-zinc-400 mt-0.5">
-            Selected right-side vehicle counts, total vehicles, traffic density, and signal status.
-          </p>
         </div>
         {results?.message && (
           <span className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
@@ -23,15 +20,15 @@ export default function TrafficResultsTable({ sectionRef, results }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full min-w-[720px] table-fixed text-left border-collapse">
           <thead>
             <tr className="border-b border-zinc-800 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-              <th className="py-3.5 px-4">Road</th>
-              <th className="py-3.5 px-4">Selected Side Count</th>
-              <th className="py-3.5 px-4">Total Vehicles</th>
-              <th className="py-3.5 px-4">Traffic Density</th>
-              <th className="py-3.5 px-4">Role</th>
-              <th className="py-3.5 px-4 text-right">Signal</th>
+              <th className="w-[16%] py-3.5 px-4">Road</th>
+              <th className="w-[20%] py-3.5 px-4">Selected Side Count</th>
+              <th className="w-[18%] py-3.5 px-4">Total Vehicles</th>
+              <th className="w-[18%] py-3.5 px-4">Traffic Density</th>
+              <th className="w-[14%] py-3.5 px-4">Role</th>
+              <th className="w-[14%] py-3.5 px-4 text-right">Signal</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-800/60 text-sm">
@@ -47,7 +44,6 @@ export default function TrafficResultsTable({ sectionRef, results }) {
                 <tr key={road.key} className="hover:bg-zinc-800/30 transition-colors">
                   <td className="py-4 px-4">
                     <div className="font-semibold text-zinc-100">{road.label}</div>
-                    <div className="text-xs text-zinc-500">{road.zone}</div>
                   </td>
 
                   <td className="py-4 px-4 font-mono text-base font-semibold text-cyan-400">

@@ -267,7 +267,7 @@ export default function App() {
           />
 
           <footer className="text-center text-zinc-500 py-4 text-xs">
-            AI-Based Smart Traffic Management and Adaptive Signal Control System
+            Smart Automated Traffic Management and Adaptive Signal Control System
           </footer>
         </div>
       </main>

@@ -108,27 +108,25 @@ export default function ImageUploadSection({
                 e.preventDefault();
                 onSingleUpload(e.dataTransfer.files[0], index);
               }}
-              className={`group rounded-xl border p-3 transition-all flex flex-col justify-between ${
-                results
+              className={`group rounded-xl border p-3 transition-all flex flex-col justify-between ${results
                   ? isGreen
                     ? "bg-emerald-950/20 border-emerald-500/40"
                     : "bg-zinc-950/60 border-zinc-800"
                   : "bg-zinc-950/60 border-zinc-800 hover:border-zinc-700"
-              }`}
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-2.5">
                   <div>
                     <h3 className="text-sm font-semibold text-zinc-200">{road.label}</h3>
-                    <p className="text-[11px] text-zinc-500">{road.zone}</p>
+                    {/* <p className="text-[11px] text-zinc-500">{road.zone}</p> */}
                   </div>
                   {results && (
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${
-                        isGreen
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${isGreen
                           ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                           : "bg-rose-500/15 text-rose-400 border border-rose-500/25"
-                      }`}
+                        }`}
                     >
                       {isGreen ? "GREEN" : "RED"}
                     </span>
