@@ -6,7 +6,7 @@ import TopHeader from "./components/Header";
 import StatusCards from "./components/StatusCards";
 import ImageUploadSection from "./components/ImageUploadSection";
 import TrafficResultsTable from "./components/TrafficResultsTable";
-import ArchitectureFlow from "./components/ArchitectureFlow";
+import DensityPreview from "./components/DensityPreview";
 import ImagePreviewModal from "./components/ImagePreviewModal";
 
 export default function App() {
@@ -21,6 +21,7 @@ export default function App() {
 
   const uploadRef = useRef(null);
   const analysisRef = useRef(null);
+  const densityRef = useRef(null);
   const architectureRef = useRef(null);
   const imagesRef = useRef(images);
   imagesRef.current = images;
@@ -53,6 +54,7 @@ export default function App() {
     const refMap = {
       upload: uploadRef,
       analysis: analysisRef,
+      density: densityRef,
       architecture: architectureRef
     };
     if (!section) {
@@ -223,6 +225,7 @@ export default function App() {
         onSelectNav={handleSelectNav}
         mobileMenuOpen={mobileMenuOpen}
         setMobileMenuOpen={setMobileMenuOpen}
+        hasResults={!!results}
       />
 
       <main className="lg:pl-64">
@@ -260,11 +263,7 @@ export default function App() {
 
           <TrafficResultsTable sectionRef={analysisRef} results={results} />
 
-          <ArchitectureFlow
-            sectionRef={architectureRef}
-            analyzing={analyzing}
-            hasResults={!!results}
-          />
+          <DensityPreview sectionRef={densityRef} results={results} />
 
           <footer className="text-center text-zinc-500 py-4 text-xs">
             Smart Automated Traffic Management and Adaptive Signal Control System

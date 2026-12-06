@@ -2,7 +2,7 @@ import {
   LayoutDashboard,
   Upload,
   Activity,
-  Radio,
+  Layers,
   TrafficCone,
   Menu,
   X
@@ -12,14 +12,15 @@ const MAIN_MENU = [
   { id: "overview", label: "Dashboard", icon: LayoutDashboard, section: null },
   { id: "upload", label: "Image Upload", icon: Upload, section: "upload" },
   { id: "analysis", label: "Traffic Analysis", icon: Activity, section: "analysis" },
-  { id: "signals", label: "Signal Monitoring", icon: Radio, section: "analysis" }
+  { id: "density", label: "Density Preview", icon: Layers, section: "density", requiresResults: true }
 ];
 
 export default function SidebarNav({
   activeTab,
   onSelectNav,
   mobileMenuOpen,
-  setMobileMenuOpen
+  setMobileMenuOpen,
+  hasResults = false
 }) {
   return (
     <>
@@ -61,14 +62,18 @@ export default function SidebarNav({
           <nav className="space-y-1">
             {MAIN_MENU.map((item) => {
               const Icon = item.icon;
-              const isActive = activeTab === item.id;
+              const isDisabled = Boolean(item.requiresResults && !hasResults);
+              const isActive = !isDisabled && activeTab === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => onSelectNav(item.id, item.section)}
+                  disabled={isDisabled}
+                  onClick={() => !isDisabled && onSelectNav(item.id, item.section)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                    isActive
+                    isDisabled
+                      ? "text-zinc-600 cursor-not-allowed border border-transparent opacity-60"
+                      : isActive
                       ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
                       : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 border border-transparent"
                   }`}
