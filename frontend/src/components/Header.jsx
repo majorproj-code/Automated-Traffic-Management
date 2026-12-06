@@ -6,7 +6,7 @@ export default function Header({ hasResults, showReset, onReset }) {
       <div>
         <div className="flex items-center gap-2.5">
           <h1 className="text-2xl font-bold tracking-tight text-white">
-            Traffic Control Dashboard
+            TRAFFIC CONTROL DASHBOARD
           </h1>
           <span className="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
             Admin
@@ -18,16 +18,6 @@ export default function Header({ hasResults, showReset, onReset }) {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-medium">
-          <span
-            className={`w-2 h-2 rounded-full ${
-              hasResults ? "bg-emerald-400 animate-pulse" : "bg-cyan-400"
-            }`}
-          />
-          <span className="text-zinc-300">
-            {hasResults ? "Firebase Synced" : "System Ready"}
-          </span>
-        </div>
 
         {showReset && (
           <button

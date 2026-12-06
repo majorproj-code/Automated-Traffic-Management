@@ -21,7 +21,7 @@ export default function StatusCards({
           </div>
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-white uppercase tracking-tight">
+          <h2 className="text-2xl font-bold text-white tracking-tight">
             {greenRoadsList.length > 0
               ? greenRoadsList.join(" + ")
               : results?.selected_road || "Awaiting"}
