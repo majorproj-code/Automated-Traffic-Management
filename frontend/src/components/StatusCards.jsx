@@ -1,18 +1,13 @@
-import { Radio, Clock, Gauge, Wifi } from "lucide-react";
+import { Radio, Clock, Wifi } from "lucide-react";
 
-export default function StatusCards({
-  results,
-  timeLeft,
-  totalSelectedVehicles,
-  totalAllLaneVehicles
-}) {
+export default function StatusCards({ results, timeLeft }) {
   const greenRoadsList = results?.green_roads || [];
   const timerPercent = results?.green_duration
     ? `${(timeLeft / results.green_duration) * 100}%`
     : "0%";
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div className="min-h-[136px] flex flex-col justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-400">Selected Green Road</span>
@@ -58,25 +53,6 @@ export default function StatusCards({
               style={{ width: timerPercent }}
             />
           </div>
-        </div>
-      </div>
-
-      <div className="min-h-[136px] flex flex-col justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-zinc-400">Vehicles Detected</span>
-          <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
-            <Gauge className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-2xl font-bold text-white tabular-nums">
-            {results ? totalSelectedVehicles : "--"}
-          </h2>
-          <span className="text-xs text-zinc-500 tabular-nums">
-            {totalAllLaneVehicles !== null
-              ? `selected side / ${totalAllLaneVehicles} total`
-              : "selected side"}
-          </span>
         </div>
       </div>
 

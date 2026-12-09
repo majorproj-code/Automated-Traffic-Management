@@ -3,8 +3,7 @@ import { ROADS, DENSITY_STYLES } from "../constants/trafficConfig";
 
 const PREVIEW_TABS = [
   { id: "roi_preview", label: "Original Image" },
-  { id: "density_mask", label: "Density Mask" },
-  { id: "annotated", label: "YOLO Analysis" }
+  { id: "density_mask", label: "Density Mask" }
 ];
 
 export default function DensityPreview({ sectionRef, results }) {
@@ -20,7 +19,7 @@ export default function DensityPreview({ sectionRef, results }) {
             Density Analysis Preview
           </h2>
           <span className="text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-            OpenCV + YOLO
+            OpenCV
           </span>
         </div>
 
@@ -29,7 +28,6 @@ export default function DensityPreview({ sectionRef, results }) {
         </p>
       </div>
 
-      {/* Preview Mode Tabs */}
       <div className="flex flex-wrap gap-2">
         {PREVIEW_TABS.map((tab) => (
           <button
@@ -47,7 +45,6 @@ export default function DensityPreview({ sectionRef, results }) {
         ))}
       </div>
 
-      {/* Road Preview Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {ROADS.map((road) => {
           const preview = results.road_previews?.[road.key];
@@ -58,9 +55,7 @@ export default function DensityPreview({ sectionRef, results }) {
           const legend =
             activePreview === "roi_preview"
               ? "Green = selected area"
-              : activePreview === "density_mask"
-              ? "Red = occupied area"
-              : "Red boxes = YOLO detections";
+              : "Red = occupied area";
 
           return (
             <div
@@ -94,10 +89,7 @@ export default function DensityPreview({ sectionRef, results }) {
                 )}
               </div>
 
-              <div className="p-4 flex justify-between items-center text-xs text-zinc-500">
-                <span>
-                  Selected-side vehicles: {results.vehicle_counts?.[road.key] ?? 0}
-                </span>
+              <div className="p-4 flex justify-end items-center text-xs text-zinc-500">
                 <span>{legend}</span>
               </div>
             </div>

@@ -14,21 +14,17 @@ export default function TrafficResultsTable({ sectionRef, results }) {
 
       <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800/80 overflow-hidden shadow-lg">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] table-fixed border-collapse">
+          <table className="w-full min-w-[560px] table-fixed border-collapse">
             <thead>
               <tr className="border-b border-zinc-800 bg-zinc-950/50 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                <th className="py-3.5 px-6 w-[16%] text-left">Road</th>
-                <th className="py-3.5 px-4 w-[18%] text-center">Selected-Side Vehicles</th>
-                <th className="py-3.5 px-4 w-[16%] text-center">Total Vehicles</th>
-                <th className="py-3.5 px-4 w-[17%] text-center">Road Occupancy</th>
-                <th className="py-3.5 px-4 w-[17%] text-center">Density Level</th>
-                <th className="py-3.5 px-6 w-[16%] text-right">Signal</th>
+                <th className="py-3.5 px-6 w-1/4 text-left">Road</th>
+                <th className="py-3.5 px-4 w-1/4 text-center">Road Occupancy</th>
+                <th className="py-3.5 px-4 w-1/4 text-center">Density Level</th>
+                <th className="py-3.5 px-6 w-1/4 text-right">Signal</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-800/70 text-sm">
               {ROADS.map((road) => {
-                const count = results?.vehicle_counts?.[road.key];
-                const totalCount = results?.total_vehicle_counts?.[road.key];
                 const percentage = results?.density_percentages?.[road.key];
                 const density = results?.traffic_density?.[road.key];
                 const signal = results?.signals?.[road.key];
@@ -57,14 +53,6 @@ export default function TrafficResultsTable({ sectionRef, results }) {
                     </td>
 
                     <td className="py-3.5 px-4 font-mono tabular-nums text-zinc-200 text-center">
-                      {count !== undefined ? count : "—"}
-                    </td>
-
-                    <td className="py-3.5 px-4 font-mono tabular-nums text-zinc-400 text-center">
-                      {totalCount !== undefined ? totalCount : "—"}
-                    </td>
-
-                    <td className="py-3.5 px-4 font-mono tabular-nums text-zinc-200 text-center">
                       {percentage !== undefined ? `${percentage}%` : "—"}
                     </td>
 
@@ -82,7 +70,7 @@ export default function TrafficResultsTable({ sectionRef, results }) {
                       )}
                     </td>
 
-                    <td className="py-3.5 px-5.5 text-right">
+                    <td className="py-3.5 px-6 text-right">
                       {signal ? (
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
